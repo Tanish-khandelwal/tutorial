@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script>
+        function data() {
+            var a=document.getElementById("n1").value;
+            var b=document.getElementById("n2").value;
+            var c=document.getElementById("n3").value;
+            var d=document.getElementById("n4").value;
+            var e=document.getElementById("n5").value;
+            var valid=true;
+
+            document.getElementById("err1").innerText ="";
+            document.getElementById("err2").innerText ="";
+            document.getElementById("err3").innerText ="";
+            document.getElementById("err4").innerText ="";
+            document.getElementById("err5").innerText ="";
+
+            if(a=="")
+        {
+            document.getElementById("err1").innerText="Name Required \u2191";
+            valid = false;
+        }
+            if(b == "")
+        {
+            document.getElementById("err2").innerText="Passcode Required \u2191";
+             valid = false;
+        }
+           if(c=="")
+        {
+            document.getElementById("err3").innerText="Mobile no. Required \u2191";
+            valid = false;
+        }
+           if(d=="")
+        {
+            document.getElementById("err4").innerText="E-mail Required \u2191";
+            valid = false;
+        } 
+          if(e=="")
+        {
+            document.getElementById("err5").innerText="Re-Password Required \u2191";
+            valid = false;  
+        }
+          else if(b!=e) 
+        {
+            document.getElementById("err5").innerText="Password and Re Password should be same \u2191";
+            valid = false;
+        }
+        else if(!(d.includes("@") && d.includes(".")))
+        {
+           document.getElementById("err4").innerText="Correct E-mail Required \u2191";
+           valid= false;
+        }
+        else if (c.length!=10)
+        {
+           document.getElementById("err3").innerText="Only 10 digit number Required \u2191";
+            valid = false;
+        }
+          else if (isNaN(c))
+        {
+           document.getElementById("err3").innerText="Only numbers Required \u2191";
+            valid = false;
+        }
+         return valid;
+        }
+    </script>
+    <form action="submit.php" method="get" onsubmit="return data()">
+        <div>
+        <h1>Login</h1>
+          Username : <input type="text" placeholder="Enter your name" name="username" id="n1" oninput="document.getElementById('err1').innerText=''">
+          <br />
+          <span id="err1"></span>
+          <br>
+          Password : <input type="password" placeholder="Enter password" name="passcode" id="n2" oninput="document.getElementById('err2').innerText=''">
+          <br />
+          <span id="err2"></span>
+          <br>
+          Re Password : <input type="password" placeholder="Confirm Password" name="confirm_passcode" id="n5" oninput="document.getElementById('err5').innerText=''">
+          <br>
+          <span id="err5"></span>
+          <br>
+          Mobile No. : <input type="text" placeholder="Enter mobile no." name="mob_no" id="n3" oninput="document.getElementById('err3').innerText=''">
+          <br />
+          <span id="err3"></span>
+          <br /> 
+          E-mail : <input type="text" placeholder="Enter email" name="E-mail" id="n4" oninput="document.getElementById('err4').innerText=''">
+          <br />
+          <span id="err4"></span>
+          <br />
+          <input type="submit" value="submit">
+        </div>
+    </form>
+</body>
+</html>
